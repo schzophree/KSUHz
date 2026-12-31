@@ -14,6 +14,6 @@ extra["androidSourceCompatibility"] = JavaVersion.VERSION_21
 extra["androidTargetCompatibility"] = JavaVersion.VERSION_21
 // KSUhz versioning: follow tiann/KernelSU release numbers; override with -PKSUHZ_VERSION_NAME/-PKSUHZ_VERSION_CODE for updates.
 extra["managerVersionCode"] =
-    (findProperty("KSUHZ_VERSION_CODE") as String?)?.toIntOrNull() ?: 32767
+    (findProperty("KSUHZ_VERSION_CODE") as String?)?.toIntOrNull() ?: 32805
 extra["managerVersionName"] =
     (findProperty("KSUHZ_VERSION_NAME") as String?) ?: "v3.3.2"
