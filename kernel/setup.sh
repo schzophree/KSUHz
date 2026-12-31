@@ -39,16 +39,17 @@ perform_cleanup() {
 # Sets up or update KernelSU environment
 setup_kernelsu() {
     echo "[+] Setting up KernelSU..."
-    test -d "$GKI_ROOT/KernelSU" || git clone https://github.com/Najip/xxKSU && echo "[+] Repository cloned."
+    if [ ! -d "$GKI_ROOT/KernelSU" ]; then
+        if [ -z "${KSUHZ_REPO-}" ]; then
+            echo '[ERROR] Set KSUHZ_REPO to your KSUhz git URL, e.g. KSUHZ_REPO=https://github.com/<you>/KSUhz'
+            exit 127
+        fi
+        git clone "$KSUHZ_REPO" && echo "[+] Repository cloned."
+    fi
     cd "$GKI_ROOT/KernelSU"
     git stash && echo "[-] Stashed current changes."
-    if [ "$(git status | grep -Po 'v\d+(\.\d+)*' | head -n1)" ]; then
-        git checkout main && echo "[-] Switched to main branch."
-    fi
     git pull && echo "[+] Repository updated."
-    if [ -z "${1-}" ]; then
-        git checkout "$(git describe --abbrev=0 --tags)" && echo "[-] Checked out latest tag."
-    else
+    if [ -n "${1-}" ]; then
         git checkout "$1" && echo "[-] Checked out $1." || echo "[-] Checkout default branch"
     fi
     cd "$DRIVER_DIR"

@@ -1,13 +1,10 @@
-<!-- XXKSU-SYNC:START -->
+<!-- KSUHZ-NOTE:START -->
 > [!NOTE]
-> **xxKSU, kept on top of [tiann/KernelSU](https://github.com/tiann/KernelSU) the way backslashxx did.** This branch is tiann/KernelSU `main` (its commits unchanged, with their own authors) plus backslashxx's xxKSU commits rebased on top. Every day the [Sync xxKSU](.github/workflows/sync-xxksu.yml) workflow:
+> **KSUhz** is xxKSU's kernel driver (backslashxx's old-kernel/non-GKI support) kept on top of [tiann/KernelSU](https://github.com/tiann/KernelSU) `main` and updated to KernelSU UAPI 7 (UID policy snapshots, fastbootd check).
 >
-> 1. rebases the xxKSU commits onto the newest tiann/KernelSU `main` (each commit keeps its author);
-> 2. applies new kernel-side xxKSU changes that backslashxx publishes in [ximi-mojito/android_kernel_xiaomi_mojito](https://github.com/ximi-mojito/android_kernel_xiaomi_mojito/tree/personal) (`drivers/kernelsu`), credited to him. Each mojito state is kept on the [`mojito-kernelsu`](https://github.com/Najip/xxKSU/tree/mojito-kernelsu) branch;
-> 3. builds the manager and publishes a [release](https://github.com/Najip/xxKSU/releases).
->
-> A conflict stops that part and opens an issue. Because of the rebase, commit IDs on this branch change whenever tiann/KernelSU moves; each release tag keeps its exact commit. backslashxx's last commit from the removed `backslashxx/KernelSU` (`9a02a5c1`) is on the [`final`](https://github.com/Najip/xxKSU/tree/final) branch.
-<!-- XXKSU-SYNC:END -->
+> The manager signature check is unchanged (`me.weishu.kernelsu`, official KernelSU signing certificate), so the official KernelSU Manager APK can still update the kernel's manager app.
+<!-- KSUHZ-NOTE:END -->
+
 
 **English** | [Español](README_ES.md) | [简体中文](README_CN.md) | [繁體中文](README_TW.md) | [日本語](README_JP.md) | [한국어](README_KR.md) | [Polski](README_PL.md) | [Português (Brasil)](README_PT-BR.md) | [Türkçe](README_TR.md) | [Русский](README_RU.md) | [Tiếng Việt](README_VI.md) | [Indonesia](README_ID.md) | [עברית](README_IW.md) | [हिंदी](README_IN.md) | [Italiano](README_IT.md)
 
