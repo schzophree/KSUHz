@@ -515,10 +515,16 @@ bool ksu_is_safe_mode()
 	return true;
 }
 
+static int vol_up_cnt = 0;
+static int vol_down_cnt = 0;
+
+bool ksu_is_fastbootd_requested(void)
+{
+	return !ksu_boot_completed && vol_up_cnt >= VOLUME_PRESS_THRESHOLD_COUNT;
+}
+
 static void vol_detector_event(struct input_handle *handle, unsigned int type, unsigned int code, int value)
 {
-	static int vol_up_cnt = 0;
-	static int vol_down_cnt = 0;
 
 	if (!value)
 		return;

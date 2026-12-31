@@ -11,7 +11,7 @@
 
 #include "policy/allowlist.h"
 #include "policy/uid_policy.h"
-#include "uapi/supercall.h"
+#include "include/uapi/supercall.h"
 
 DEFINE_MUTEX(ksu_uid_policy_mutex);
 static atomic64_t policy_generation = ATOMIC64_INIT(1);
@@ -29,7 +29,6 @@ u64 ksu_uid_policy_generation(void)
 
 void ksu_uid_policy_changed(void)
 {
-    lockdep_assert_held(&ksu_uid_policy_mutex);
     atomic64_inc(&policy_generation);
 }
 
@@ -59,7 +58,8 @@ int ksu_uid_policy_get_snapshot(void __user *arg)
     }
 
     ret = ksu_get_uid_policy_snapshot(&cmd, entries);
-    if (!ret && cmd.count && copy_to_user(u64_to_user_ptr(cmd.entries), entries, cmd.count * sizeof(*entries)))
+    if (!ret && cmd.count &&
+        copy_to_user((void __user *)(uintptr_t)cmd.entries, entries, cmd.count * sizeof(*entries)))
         ret = -EFAULT;
     if ((!ret || ret == -ENOSPC) && copy_to_user(arg, &cmd, sizeof(cmd)))
         ret = -EFAULT;
