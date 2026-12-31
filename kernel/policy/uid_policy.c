@@ -9,9 +9,9 @@
 #include <linux/slab.h>
 #include <linux/uaccess.h>
 
-#include "policy/allowlist.h"
-#include "policy/uid_policy.h"
-#include "include/uapi/supercall.h"
+#include "allowlist.h"
+#include "uid_policy.h"
+#include "../include/uapi/supercall.h"
 
 DEFINE_MUTEX(ksu_uid_policy_mutex);
 static atomic64_t policy_generation = ATOMIC64_INIT(1);

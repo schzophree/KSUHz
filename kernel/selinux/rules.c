@@ -220,11 +220,9 @@ out_unlock:
 	pr_info("%s: type: policy_rwlock \n", __func__);
 	set_cpus_allowed_ptr(current, cpumask_of(raw_smp_processor_id()));
 	write_lock(lock);
-	preempt_enable();
 
 	apply_kernelsu_rules_fn((void *)db);
 
-	preempt_disable();
 	write_unlock(lock);
 	set_cpus_allowed_ptr(current, cpu_online_mask);
 	goto out_flush;
@@ -713,11 +711,9 @@ int handle_sepolicy(void __user *user_data, u64 data_len)
 
 	set_cpus_allowed_ptr(current, cpumask_of(raw_smp_processor_id()));
 	write_lock(lock);
-	preempt_enable();
 
 	ret = handle_sepolicy_fn((void *)&ctx);
 
-	preempt_disable();
 	write_unlock(lock);
 	set_cpus_allowed_ptr(current, cpu_online_mask);
 	goto out_done;
