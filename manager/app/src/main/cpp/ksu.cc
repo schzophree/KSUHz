@@ -93,7 +93,8 @@ uint32_t get_kernel_uapi_version() {
 }
 
 uint32_t get_manager_uapi_version() {
-    return KERNEL_SU_UAPI_VERSION;
+    // KSUhz: manager only relies on UAPI 6 calls, so it stays usable on xxKSU kernels (UAPI 6).
+    return 6;
 }
 
 uint32_t get_version() {

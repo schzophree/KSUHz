@@ -12,24 +12,8 @@ extra["androidBuildToolsVersion"] = "37.0.0"
 extra["androidCompileNdkVersion"] = libs.versions.ndk.get()
 extra["androidSourceCompatibility"] = JavaVersion.VERSION_21
 extra["androidTargetCompatibility"] = JavaVersion.VERSION_21
-extra["managerVersionCode"] = getVersionCode()
-extra["managerVersionName"] = getVersionName()
-
-fun getGitCommitCount(): Int {
-    val process = Runtime.getRuntime().exec(arrayOf("git", "rev-list", "--count", "HEAD"))
-    return process.inputStream.bufferedReader().use { it.readText().trim().toInt() }
-}
-
-fun getGitDescribe(): String {
-    val process = Runtime.getRuntime().exec(arrayOf("git", "describe", "--tags", "--always"))
-    return process.inputStream.bufferedReader().use { it.readText().trim() }
-}
-
-fun getVersionCode(): Int {
-    val commitCount = getGitCommitCount()
-    return 30000 + commitCount - 92
-}
-
-fun getVersionName(): String {
-    return getGitDescribe()
-}
+// KSUhz versioning: follow tiann/KernelSU release numbers; override with -PKSUHZ_VERSION_NAME/-PKSUHZ_VERSION_CODE for updates.
+extra["managerVersionCode"] =
+    (findProperty("KSUHZ_VERSION_CODE") as String?)?.toIntOrNull() ?: 32767
+extra["managerVersionName"] =
+    (findProperty("KSUHZ_VERSION_NAME") as String?) ?: "v3.3.2"
