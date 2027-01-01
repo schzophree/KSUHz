@@ -35,8 +35,8 @@ It is meant for older and low-end kernels — non-GKI old Android kernel trees a
 
 ## Credits
 
-- [tiann/KernelSU](https://github.com/tiann/KernelSU) — the base project.
-- [backslashxx](https://github.com/backslashxx) — the old-kernel/non-GKI work this fork carries.
-- [rsuntk/KernelsU](https://github.com/rsuntk/KernelsU) — the discontinued home of that work.
+- [tiann/KernelSU](https://github.com/tiann/KernelSU) - the base project.
+- [backslashxx](https://github.com/backslashxx) - the old-kernel/non-GKI work this fork carries.
+- [rsuntk/KernelsU](https://github.com/rsuntk/KernelsU) - the discontinued home of that work.
 
 KSUhz is an independent fork and is not affiliated with or endorsed by the official KernelSU project. Upstream translations of the KernelSU readme live in `docs/README.md`.
