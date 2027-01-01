@@ -1,6 +1,6 @@
 <!-- KSUHZ-NOTE:START -->
 > [!NOTE]
-> **KSUhz** is xxKSU's kernel driver (backslashxx's old-kernel/non-GKI support) kept on top of [tiann/KernelSU](https://github.com/tiann/KernelSU) `main` and updated to KernelSU UAPI 7 (UID policy snapshots, fastbootd check).
+> **KSUhz** is a fork of [tiann/KernelSU](https://github.com/tiann/KernelSU) carrying backslashxx's old-kernel/non-GKI support from the discontinued [rsuntk/KernelsU](https://github.com/rsuntk/KernelsU), updated to KernelSU UAPI 7 (UID policy snapshots, fastbootd check).
 >
 > The manager signature check is unchanged (`me.weishu.kernelsu`, official KernelSU signing certificate), so the official KernelSU Manager APK can still update the kernel's manager app.
 <!-- KSUHZ-NOTE:END -->

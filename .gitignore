@@ -9,3 +9,10 @@ __pycache__
 /dist
 /repack-config.json
 /userspace/ksud/.lkm_image_bootstrap.o
+*.log
+*.apk
+*.aab
+*.jks
+*.keystore
+!manager/dummy.keystore
+node_modules/
